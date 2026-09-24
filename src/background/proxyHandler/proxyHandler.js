@@ -49,6 +49,16 @@ export class ProxyHandler extends Component {
             proxyDNS: true,
           },
         ];
+      } else if (info.os === "mac") {
+        // macOS provides bypass via a UNIX domain socket.
+        this.#mLocalProxyInfo.value = [
+          {
+            type: "socks",
+            host: "file:/var/tmp/mozillavpn.proxy",
+            port: 1234,
+            proxyDNS: true,
+          },
+        ];
       } else if (info.os === "win") {
         // Windows uses a service on a well-known TCP port.
         this.#mLocalProxyInfo.value = [

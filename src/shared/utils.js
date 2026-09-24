@@ -24,7 +24,7 @@ export const Utils = {
   },
 
   isSupportedOs(os) {
-    return ["win"].includes(os);
+    return ["win", "mac"].includes(os);
   },
 
   connectingDelay: 2500,
